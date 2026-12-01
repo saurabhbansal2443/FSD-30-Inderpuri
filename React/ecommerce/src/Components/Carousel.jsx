@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
@@ -26,6 +26,19 @@ const Carousel = () => {
       setIndex(index - 1);
     }
   };
+
+  useEffect(() => {
+    setInterval(function () {
+      setIndex((preIndex) => {
+        console.log("set interval called", preIndex);
+        if (preIndex == imagesArray.length - 1) {
+          return 0;
+        } else {
+          return preIndex + 1;
+        }
+      });
+    }, 3000);
+  }, []);
 
   return (
     <div className="w-screen h-[50vh] relative">
