@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
@@ -11,12 +11,15 @@ let imagesArray = [Image1, Image2, Image3, Image4];
 const Carousel = () => {
   const [index, setIndex] = useState(0);
 
+  const timerId = useRef(null);
+
   const handleRightButton = () => {
     if (index == imagesArray.length - 1) {
       setIndex(0);
     } else {
       setIndex(index + 1);
     }
+    startInterval();
   };
 
   const handleLeftButton = () => {
@@ -25,12 +28,15 @@ const Carousel = () => {
     } else {
       setIndex(index - 1);
     }
+    startInterval();
   };
 
-  useEffect(() => {
-    setInterval(function () {
+  function startInterval() {
+    if (timerId.current) {
+      clearInterval(timerId.current);
+    }
+    timerId.current = setInterval(function () {
       setIndex((preIndex) => {
-        console.log("set interval called", preIndex);
         if (preIndex == imagesArray.length - 1) {
           return 0;
         } else {
@@ -38,6 +44,10 @@ const Carousel = () => {
         }
       });
     }, 3000);
+  }
+
+  useEffect(() => {
+    startInterval();
   }, []);
 
   return (
