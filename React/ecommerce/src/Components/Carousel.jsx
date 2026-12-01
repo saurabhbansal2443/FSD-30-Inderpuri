@@ -14,27 +14,38 @@ const Carousel = () => {
   const timerId = useRef(null);
 
   const handleRightButton = () => {
-    if (index == imagesArray.length - 1) {
-      setIndex(0);
-    } else {
-      setIndex(index + 1);
-    }
+    setIndex((preIndex) => {
+      if (preIndex == imagesArray.length - 1) {
+        return 0;
+      } else {
+        return preIndex + 1;
+      }
+    });
     startInterval();
   };
 
   const handleLeftButton = () => {
-    if (index == 0) {
-      setIndex(imagesArray.length - 1);
-    } else {
-      setIndex(index - 1);
-    }
+    setIndex((preIndex) => {
+      if (preIndex == 0) {
+        return imagesArray.length - 1;
+      } else {
+        return preIndex - 1;
+      }
+    });
+    startInterval();
+  };
+
+  const handleIndicatorButton = (idx) => {
+    setIndex(() => idx);
     startInterval();
   };
 
   function startInterval() {
     if (timerId.current) {
+      // console.log("old Timer removed", timerId.current);
       clearInterval(timerId.current);
     }
+    // console.log("Timer start");
     timerId.current = setInterval(function () {
       setIndex((preIndex) => {
         if (preIndex == imagesArray.length - 1) {
@@ -64,6 +75,25 @@ const Carousel = () => {
         className="absolute top-[50%] right-0 bg-white p-2 rounded-md"
       >
         <ChevronRight />
+      </div>
+      <div
+        style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
+        className="absolute bottom-[5%] right-[50%] p-1 rounded-xl flex "
+      >
+        {imagesArray.map(function (image, idx) {
+          const notSelected =
+            "h-3 w-3 border-[0.5px] border-white m-1 rounded-2xl";
+          const selected =
+            "h-3 w-3 border-[0.5px]  border-white m-1 rounded-2xl bg-white";
+          return (
+            <div
+              onClick={() => {
+                handleIndicatorButton(idx);
+              }}
+              className={index == idx ? selected : notSelected}
+            ></div>
+          );
+        })}
       </div>
     </div>
   );
