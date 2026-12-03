@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
@@ -57,12 +57,26 @@ const Carousel = () => {
     }, 3000);
   }
 
+  function handleMouseEnter() {
+    if (timerId.current) {
+      clearInterval(timerId.current);
+    }
+  }
+
+  function handleMouseLeave() {
+    startInterval();
+  }
+
   useEffect(() => {
     startInterval();
   }, []);
 
   return (
-    <div className="w-screen h-[50vh] relative">
+    <div
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="w-screen h-[50vh] relative"
+    >
       <img className="h-full w-full" src={imagesArray[index]} alt="" />
       <div
         onClick={handleLeftButton}
