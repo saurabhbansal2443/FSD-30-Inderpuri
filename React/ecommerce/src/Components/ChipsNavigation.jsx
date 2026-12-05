@@ -1,12 +1,20 @@
 import React, { useEffect, useState } from "react";
 
 const ChipsNavigation = () => {
-  let [categoryData, setCategoryData] = useState([]);
+  const [categoryData, setCategoryData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   async function getData() {
-    let apidata = await fetch(getApi());
-    let data = await apidata.json();
-    setCategoryData(data);
+    try {
+      setLoading(true);
+      let apidata = await fetch(getApi());
+      let data = await apidata.json();
+      setCategoryData(data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(function () {
@@ -15,15 +23,19 @@ const ChipsNavigation = () => {
 
   return (
     <div className="w-full bg-white py-4 ">
-      <div className="flex gap-3 overflow-x-auto px-4 whitespace-nowrap hide-scrollbar">
-        {categoryData.map(function (catgroyObj) {
-          return (
-            <p className="shrink-0  cursor-pointer rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-900 hover:text-white">
-              {catgroyObj.name}
-            </p>
-          );
-        })}
-      </div>
+      {loading ? (
+        <p>loading...</p>
+      ) : (
+        <div className="flex gap-3 overflow-x-auto px-4 whitespace-nowrap hide-scrollbar">
+          {categoryData.map(function (catgroyObj) {
+            return (
+              <p className="shrink-0  cursor-pointer rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-900 hover:text-white">
+                {catgroyObj.name}
+              </p>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
