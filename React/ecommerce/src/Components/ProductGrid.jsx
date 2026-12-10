@@ -2,14 +2,14 @@ import React, { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../SkeletonUI/ProductGridSkeleton";
 
-const ProductGrid = () => {
+const ProductGrid = ({ slug }) => {
   const [productData, setProductData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   async function getData() {
     try {
       setLoading(true);
-      let apiData = await fetch(getApi());
+      let apiData = await fetch(getApi(slug));
       let data = await apiData.json();
       setProductData(data.products);
     } catch (err) {
@@ -37,9 +37,11 @@ const ProductGrid = () => {
               Discover Something New
             </p>
 
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Explore Products
-            </h2>
+            {!slug && (
+              <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                Explore Products
+              </h2>
+            )}
 
             <p className="mt-2 text-sm text-gray-500">
               Find your favorite products at the best prices.
@@ -63,8 +65,12 @@ const ProductGrid = () => {
   );
 };
 
-function getApi() {
-  return `https://dummyjson.com/products`;
+function getApi(slug) {
+  if (slug) {
+    return `https://dummyjson.com/products/category/${slug}`;
+  } else {
+    return `https://dummyjson.com/products`;
+  }
 }
 
 export default ProductGrid;
