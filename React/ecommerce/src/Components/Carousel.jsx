@@ -101,6 +101,7 @@ const Carousel = () => {
             "h-3 w-3 border-[0.5px]  border-white m-1 rounded-2xl bg-white";
           return (
             <div
+              key={image}
               onClick={() => {
                 handleIndicatorButton(idx);
               }}

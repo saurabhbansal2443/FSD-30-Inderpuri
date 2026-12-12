@@ -1,10 +1,14 @@
 import React from "react";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
+import { Link } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl">
+    <Link
+      to={`/product/${data.id}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl"
+    >
       {/* Image Container */}
       <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gray-50 p-5">
         {/* Discount Badge */}
@@ -78,7 +82,7 @@ const ProductCard = ({ data }) => {
           Add to Cart
         </button>
       </div>
-    </div>
+    </Link>
   );
 };
 
