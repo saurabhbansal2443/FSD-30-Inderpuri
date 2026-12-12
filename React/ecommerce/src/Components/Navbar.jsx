@@ -2,28 +2,60 @@ import React from "react";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
 import { Link } from "react-router-dom";
+import SearchBar from "./SearchBar";
 
 const Navbar = () => {
   return (
-    <div className="bg-blue-500 flex items-center justify-between px-10 py-4">
-      <Link to="/" className="text-3xl text-white font-extrabold">
-        Shopsy
-      </Link>
-      <div className="flex items-center text-white  ">
+    <nav className="sticky top-0 z-40 border-b border-gray-100 bg-white shadow-sm">
+      <div className=" flex  items-center justify-between gap-5 px-4 py-4 ">
+        {/* Logo */}
         <Link
-          to="/wishlist"
-          className="flex items-center text-white  px-4 font-bold text-lg"
+          to="/"
+          className="shrink-0 text-3xl font-extrabold tracking-tight text-indigo-600"
         >
-          <Wishlist /> <p className="px-1">Wishlist</p>
+          Shopsy
         </Link>
-        <Link
-          to="/cart"
-          className="flex items-center text-white  px-4 font-bold text-lg"
-        >
-          <Cart /> <p className="px-1">Cart</p>
-        </Link>
+
+        {/* Search Bar */}
+        <div className="hidden flex-1 justify-center md:flex">
+          <SearchBar />
+        </div>
+
+        {/* Navigation Links */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          {/* Wishlist */}
+          <Link
+            to="/wishlist"
+            className="group flex items-center gap-2 rounded-xl px-3 py-2 text-gray-600 transition hover:bg-indigo-50 hover:text-indigo-600"
+          >
+            <div className="transition-transform group-hover:scale-110">
+              <Wishlist />
+            </div>
+
+            <span className="hidden text-sm font-semibold lg:block">
+              Wishlist
+            </span>
+          </Link>
+
+          {/* Cart */}
+          <Link
+            to="/cart"
+            className="group flex items-center gap-2 rounded-xl bg-indigo-600 px-3 py-2.5 text-white transition hover:bg-indigo-700"
+          >
+            <div className="transition-transform group-hover:scale-110">
+              <Cart />
+            </div>
+
+            <span className="hidden text-sm font-semibold lg:block">Cart</span>
+          </Link>
+        </div>
       </div>
-    </div>
+
+      {/* Mobile Search Bar */}
+      <div className="px-4 pb-4 md:hidden">
+        <SearchBar />
+      </div>
+    </nav>
   );
 };
 
