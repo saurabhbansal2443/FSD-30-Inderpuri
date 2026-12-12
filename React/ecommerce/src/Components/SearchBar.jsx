@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Search from "../Icons/Search";
 import { Link } from "react-router-dom";
+import Close from "../Icons/Close";
 
 const SearchBar = () => {
   const [query, setQuery] = useState("");
@@ -48,6 +49,15 @@ const SearchBar = () => {
           onChange={handleInputChange}
           className="h-full min-w-0 flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
         />
+        {query.trim().length !== 0 && (
+          <div
+            onClick={() => {
+              setQuery("");
+            }}
+          >
+            <Close />
+          </div>
+        )}
       </div>
 
       {/* Suggestions Dropdown */}
