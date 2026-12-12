@@ -2,10 +2,13 @@ import React, { useState, useEffect } from "react";
 import Navbar from "../Components/Navbar";
 import { useParams } from "react-router-dom";
 import PdpSkeleton from "../SkeletonUI/PdpSkeleton";
+import Cart from "../Icons/Cart";
+import Wishlist from "../Icons/Wishlist";
 
 const Pdp = () => {
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [mainImage, setMainImage] = useState(null);
 
   const { id } = useParams();
 
@@ -15,6 +18,7 @@ const Pdp = () => {
       let apiData = await fetch(getApi(id));
       let data = await apiData.json();
       setProductData(data);
+      setMainImage(data?.thumbnail);
     } catch (err) {
       console.log(err);
     } finally {
@@ -56,7 +60,7 @@ const Pdp = () => {
                   </span>
 
                   <img
-                    src={productData?.thumbnail}
+                    src={mainImage}
                     alt={productData?.title}
                     className="h-full w-full object-contain"
                   />
@@ -66,6 +70,9 @@ const Pdp = () => {
                 <div className="grid grid-cols-4 gap-3">
                   {productData?.images?.slice(0, 4).map((image, index) => (
                     <div
+                      onClick={() => {
+                        setMainImage(image);
+                      }}
                       key={index}
                       className="flex h-24 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-white p-3 transition hover:border-indigo-500"
                     >
@@ -176,25 +183,13 @@ const Pdp = () => {
                 {/* Action Buttons */}
                 <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button className="flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-600">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="1.8"
-                      stroke="currentColor"
-                      className="h-5 w-5"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M2.25 3h1.386c.51 0 .955.343 1.085.836L5.25 6.75m0 0h14.568a1.125 1.125 0 011.09 1.408l-1.5 5.625a1.125 1.125 0 01-1.09.834H7.5a1.125 1.125 0 01-1.09-.834L5.25 6.75zm2.25 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm10.5 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
-                      />
-                    </svg>
+                    <Cart />
                     Add to Cart
                   </button>
 
-                  <button className="rounded-xl bg-indigo-600 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-700">
-                    Buy Now
+                  <button className="flex items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-4 text-sm font-semibold text-white transition hover:bg-pink-600">
+                    <Wishlist />
+                    Add to Wishlist
                   </button>
                 </div>
 
