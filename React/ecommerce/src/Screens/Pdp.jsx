@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import PdpSkeleton from "../SkeletonUI/PdpSkeleton";
 import Cart from "../Icons/Cart";
 import Wishlist from "../Icons/Wishlist";
+import PdpReviews from "../Components/PdpReviews";
 
 const Pdp = () => {
   const [productData, setProductData] = useState(null);
@@ -272,6 +273,7 @@ const Pdp = () => {
                 </div>
               </div>
             </div>
+            <PdpReviews data={productData.reviews} />
           </div>
         </section>
       )}
