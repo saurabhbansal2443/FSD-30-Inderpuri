@@ -6,10 +6,14 @@ import SearchBar from "./SearchBar";
 import { ThemeContext } from "../ThemeContext/Theme";
 
 const Navbar = () => {
-  const data = useContext(ThemeContext);
-  console.log(data);
+  const { isLightTheme, toggleTheme } = useContext(ThemeContext);
+
+  console.log(isLightTheme());
+
   return (
-    <nav className="sticky top-0 z-40 border-b border-gray-100 bg-white shadow-sm">
+    <nav
+      className={`sticky top-0 z-40 border-b  ${isLightTheme() ? "bg-white border-gray-100" : "bg-black border-gray-900"} shadow-sm`}
+    >
       <div className=" flex  items-center justify-between gap-5 px-4 py-4 ">
         {/* Logo */}
         <Link
@@ -51,6 +55,16 @@ const Navbar = () => {
 
             <span className="hidden text-sm font-semibold lg:block">Cart</span>
           </Link>
+          {/* {Theme Button} */}
+          <label className="inline-flex items-center cursor-pointer">
+            <input
+              onClick={toggleTheme}
+              type="checkbox"
+              value=""
+              className="sr-only peer"
+            />
+            <div className="relative w-9 h-5 bg-blue-300  peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          </label>
         </div>
       </div>
 

@@ -5,10 +5,13 @@ import Image3 from "../Assets/Image3.webp";
 import Image4 from "../Assets/Image4.webp";
 import ChevronLeft from "../Icons/ChevronLeft";
 import ChevronRight from "../Icons/ChevronRight";
+import { useContext } from "react";
+import { ThemeContext } from "../ThemeContext/Theme";
 
 let imagesArray = [Image1, Image2, Image3, Image4];
 
 const Carousel = () => {
+  const { isLightTheme } = useContext(ThemeContext);
   const [index, setIndex] = useState(0);
 
   const timerId = useRef(null);
@@ -80,15 +83,15 @@ const Carousel = () => {
       <img className="h-full w-full" src={imagesArray[index]} alt="" />
       <div
         onClick={handleLeftButton}
-        className="absolute top-[50%] bg-white p-2 rounded-md"
+        className={`absolute top-[50%] ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
-        <ChevronLeft />
+        <ChevronLeft fill={isLightTheme() ? "black" : "white"} />
       </div>
       <div
         onClick={handleRightButton}
-        className="absolute top-[50%] right-0 bg-white p-2 rounded-md"
+        className={`absolute top-[50%] right-0 ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
-        <ChevronRight />
+        <ChevronRight fill={isLightTheme() ? "black" : "white"} />
       </div>
       <div
         style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
