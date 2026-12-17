@@ -8,8 +8,6 @@ import { ThemeContext } from "../ThemeContext/Theme";
 const Navbar = () => {
   const { isLightTheme, toggleTheme } = useContext(ThemeContext);
 
-  console.log(isLightTheme());
-
   return (
     <nav
       className={`sticky top-0 z-40 border-b  ${isLightTheme() ? "bg-white border-gray-100" : "bg-black border-gray-900"} shadow-sm`}
