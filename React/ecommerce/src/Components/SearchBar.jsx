@@ -78,6 +78,9 @@ const SearchBar = () => {
 
               return (
                 <Link
+                  onClick={() => {
+                    setQuery("");
+                  }}
                   to={`/product/${id}`}
                   key={id}
                   className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-200 hover:bg-indigo-50"
