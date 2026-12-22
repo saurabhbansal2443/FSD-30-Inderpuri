@@ -7,8 +7,14 @@ import ChevronLeft from "../Icons/ChevronLeft";
 import ChevronRight from "../Icons/ChevronRight";
 import { useContext } from "react";
 import { ThemeContext } from "../ThemeContext/Theme";
+import { Link } from "react-router-dom";
 
-let imagesArray = [Image1, Image2, Image3, Image4];
+let imagesArray = [
+  { uri: Image1, slug: "groceries" },
+  { uri: Image2, slug: "beauty" },
+  { uri: Image3, slug: "mens-shirts" },
+  { uri: Image4, slug: "smartphones" },
+];
 
 const Carousel = () => {
   const { isLightTheme } = useContext(ThemeContext);
@@ -80,7 +86,9 @@ const Carousel = () => {
       onMouseLeave={handleMouseLeave}
       className="w-screen h-[50vh] relative"
     >
-      <img className="h-full w-full" src={imagesArray[index]} alt="" />
+      <Link to={`/category/${imagesArray[index].slug}`}>
+        <img className="h-full w-full" src={imagesArray[index].uri} alt="" />
+      </Link>
       <div
         onClick={handleLeftButton}
         className={`absolute top-[50%] ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
@@ -97,14 +105,14 @@ const Carousel = () => {
         style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
         className="absolute bottom-[5%] right-[50%] p-1 rounded-xl flex "
       >
-        {imagesArray.map(function (image, idx) {
+        {imagesArray.map(function (imageObj, idx) {
           const notSelected =
             "h-3 w-3 border-[0.5px] border-white m-1 rounded-2xl";
           const selected =
             "h-3 w-3 border-[0.5px]  border-white m-1 rounded-2xl bg-white";
           return (
             <div
-              key={image}
+              key={imageObj.uri}
               onClick={() => {
                 handleIndicatorButton(idx);
               }}
