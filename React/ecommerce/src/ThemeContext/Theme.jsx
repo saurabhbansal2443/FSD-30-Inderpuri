@@ -3,14 +3,26 @@ import React, { createContext, useState } from "react";
 export const ThemeContext = createContext(null);
 
 const Theme = ({ children }) => {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(() => {
+    if (localStorage.getItem("Theme")) {
+      return localStorage.getItem("Theme");
+    } else {
+      return "light";
+    }
+  });
 
   function toggleTheme() {
     setTheme((prevTheme) => {
-      return prevTheme === "light" ? "dark" : "light";
+      if (prevTheme === "light") {
+        localStorage.setItem("Theme", "dark");
+        return "dark";
+      } else {
+        localStorage.setItem("Theme", "light");
+        return "light";
+      }
     });
   }
-  
+
   function isLightTheme() {
     return theme === "light";
   }
