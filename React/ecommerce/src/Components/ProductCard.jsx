@@ -1,12 +1,21 @@
 import React from "react";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
-import { Link } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { addToCart, removeFromCart } from "../Store/ProductSlice";
+import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
+  const cartData = useSelector((store) => store.product.cart);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  let isProductInCart = cartData[data.id] ? true : false;
+
   return (
-    <Link
-      to={`/product/${data.id}`}
+    <div
+      onClick={() => {
+        navigate(`/product/${data.id}`);
+      }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl"
     >
       {/* Image Container */}
@@ -75,14 +84,20 @@ const ProductCard = ({ data }) => {
 
         {/* Add to Cart Button */}
         <button
+          onClick={(event) => {
+            event.stopPropagation();
+            isProductInCart
+              ? dispatch(removeFromCart(data.id))
+              : dispatch(addToCart(data));
+          }}
           type="button"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-600 active:scale-[0.98]"
         >
           <Cart />
-          Add to Cart
+          {isProductInCart ? "Remove from Cart" : "Add to Cart"}
         </button>
       </div>
-    </Link>
+    </div>
   );
 };
 
