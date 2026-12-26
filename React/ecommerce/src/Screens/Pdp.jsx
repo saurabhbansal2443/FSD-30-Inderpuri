@@ -5,11 +5,16 @@ import PdpSkeleton from "../SkeletonUI/PdpSkeleton";
 import Cart from "../Icons/Cart";
 import Wishlist from "../Icons/Wishlist";
 import PdpReviews from "../Components/PdpReviews";
+import { useSelector, useDispatch } from "react-redux";
+import { addToCart, removeFromCart } from "../Store/ProductSlice";
 
 const Pdp = () => {
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState(null);
+  const cartData = useSelector((store) => store.product.cart);
+  let isProductInCart = cartData[productData?.id] ? true : false;
+  const dispatch = useDispatch();
 
   const { id } = useParams();
 
@@ -27,9 +32,12 @@ const Pdp = () => {
     }
   }
 
-  useEffect(function () {
-    getData();
-  }, [id]);
+  useEffect(
+    function () {
+      getData();
+    },
+    [id],
+  );
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -183,9 +191,16 @@ const Pdp = () => {
 
                 {/* Action Buttons */}
                 <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <button className="flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-600">
+                  <button
+                    onClick={() => {
+                      isProductInCart
+                        ? dispatch(removeFromCart(productData.id))
+                        : dispatch(addToCart(productData));
+                    }}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-600"
+                  >
                     <Cart />
-                    Add to Cart
+                    {isProductInCart ? "Remove from Cart" : "Add to Cart"}
                   </button>
 
                   <button className="flex items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-4 text-sm font-semibold text-white transition hover:bg-pink-600">
