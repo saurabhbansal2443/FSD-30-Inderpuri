@@ -21,15 +21,15 @@ const useCart = (productData) => {
     }
   }
 
-  function increaseQuantity() {
+  function incQuantity() {
     dispatch(increaseQuantity(productData?.id));
   }
 
-  function decreaseQuantity() {
-    dispatch(decreaseQuantity(productData?.id));
+  function decQuantity() {
+    dispatch(decreseQuantity(productData?.id));
   }
 
-  return { isProductInCart, handleCart, increaseQuantity, decreaseQuantity };
+  return { isProductInCart, handleCart, incQuantity, decQuantity };
 };
 
 export default useCart;
