@@ -1,15 +1,12 @@
 import React from "react";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
-import { useSelector, useDispatch } from "react-redux";
-import { addToCart, removeFromCart } from "../Store/ProductSlice";
+import useCart from "../Hooks/useCart";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
-  const cartData = useSelector((store) => store.product.cart);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
-  let isProductInCart = cartData[data.id] ? true : false;
+  const { isProductInCart, handleCart } = useCart(data);
 
   return (
     <div
@@ -86,9 +83,7 @@ const ProductCard = ({ data }) => {
         <button
           onClick={(event) => {
             event.stopPropagation();
-            isProductInCart
-              ? dispatch(removeFromCart(data.id))
-              : dispatch(addToCart(data));
+            handleCart();
           }}
           type="button"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-600 active:scale-[0.98]"
