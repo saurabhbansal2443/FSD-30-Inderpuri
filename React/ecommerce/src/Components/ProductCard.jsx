@@ -7,7 +7,6 @@ import { useNavigate } from "react-router-dom";
 const ProductCard = ({ data }) => {
   const navigate = useNavigate();
   const { isProductInCart, handleCart } = useCart(data);
-
   return (
     <div
       onClick={() => {

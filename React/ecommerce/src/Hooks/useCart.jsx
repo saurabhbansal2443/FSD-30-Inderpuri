@@ -1,6 +1,11 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { addToCart, removeFromCart } from "../Store/ProductSlice";
+import {
+  addToCart,
+  removeFromCart,
+  increaseQuantity,
+  decreseQuantity,
+} from "../Store/ProductSlice";
 
 const useCart = (productData) => {
   const cartData = useSelector((store) => store.product.cart);
@@ -16,7 +21,15 @@ const useCart = (productData) => {
     }
   }
 
-  return { isProductInCart, handleCart };
+  function increaseQuantity() {
+    dispatch(increaseQuantity(productData?.id));
+  }
+
+  function decreaseQuantity() {
+    dispatch(decreaseQuantity(productData?.id));
+  }
+
+  return { isProductInCart, handleCart, increaseQuantity, decreaseQuantity };
 };
 
 export default useCart;

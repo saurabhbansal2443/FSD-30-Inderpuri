@@ -23,12 +23,12 @@ export const productSlice = createSlice({
     },
     increaseQuantity: (state, action) => {
       let id = action.payload;
-      state.cart[id].quantity = state.cart[id].quantity + 1;
+      state.cart[id].quantity++;
     },
     decreseQuantity: (state, action) => {
       let id = action.payload;
       if (state.cart[id].quantity > 1) {
-        state.cart[id].quantity = state.cart[id].quantity - 1;
+        state.cart[id].quantity--;
       } else {
         delete state.cart[id];
       }
