@@ -13,7 +13,6 @@ const Pdp = () => {
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState(null);
   const { isProductInWishlist, handleWishlist } = useWishlist(productData);
-
   const { isProductInCart, handleCart } = useCart(productData);
 
   const { id } = useParams();

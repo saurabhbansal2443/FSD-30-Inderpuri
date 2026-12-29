@@ -4,8 +4,9 @@ import Cart from "../Icons/Cart";
 import useCart from "../Hooks/useCart";
 import { useNavigate } from "react-router-dom";
 import useWishlist from "../Hooks/useWishlist";
+import Close from "../Icons/Close";
 
-const ProductCard = ({ data }) => {
+const ProductCard = ({ data, screen }) => {
   const navigate = useNavigate();
   const { isProductInCart, handleCart } = useCart(data);
   const { isProductInWishlist, handleWishlist } = useWishlist(data);
@@ -33,7 +34,11 @@ const ProductCard = ({ data }) => {
           aria-label="Add to wishlist"
           className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-all duration-200 hover:bg-red-50 hover:text-red-500"
         >
-          <Wishlist fill={isProductInWishlist ? "red" : "black"} />
+          {screen == "wishlist" ? (
+            <Close />
+          ) : (
+            <Wishlist fill={isProductInWishlist ? "red" : "black"} />
+          )}
         </button>
 
         {/* Product Image */}
@@ -88,13 +93,20 @@ const ProductCard = ({ data }) => {
         <button
           onClick={(event) => {
             event.stopPropagation();
+            if (screen == "wishlist" && !isProductInCart) {
+              handleWishlist();
+            }
             handleCart();
           }}
           type="button"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigo-600 active:scale-[0.98]"
         >
           <Cart />
-          {isProductInCart ? "Remove from Cart" : "Add to Cart"}
+          {isProductInCart
+            ? "Remove from Cart"
+            : screen == "wishlist"
+              ? "Move to Cart"
+              : "Add to Cart"}
         </button>
       </div>
     </div>

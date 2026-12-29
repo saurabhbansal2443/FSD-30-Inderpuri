@@ -1,9 +1,9 @@
-
 import React from "react";
 import Navbar from "../Components/Navbar";
 import { useSelector } from "react-redux";
 import CartItem from "../Components/CartItem";
 import { Link } from "react-router-dom";
+import EmptyState from "../Components/EmptyState";
 
 const Cart = () => {
   const cartData = useSelector((store) => store.product.cart);
@@ -22,7 +22,6 @@ const Cart = () => {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
-
         {/* Page Heading */}
         <div className="mb-10">
           <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 ">
@@ -30,85 +29,38 @@ const Cart = () => {
           </h1>
 
           <p className="mt-2 text-sm text-gray-500 ">
-            {cartArray.length} {cartArray.length === 1 ? "item" : "items"} in your cart
+            {cartArray.length} {cartArray.length === 1 ? "item" : "items"} in
+            your cart
           </p>
         </div>
 
         {cartArray.length === 0 ? (
-
-          /* Empty Cart */
-          <div className="flex min-h-[450px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-5 py-12 text-center shadow-sm ">
-
-            <div className="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-blue-50 ">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="h-14 w-14 text-blue-600 "
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M2.25 3h1.386c.51 0 .955.343 1.087.836L5.5 7.5m0 0h14.25l-1.5 8.25H7L5.5 7.5Z"
-                />
-                <circle cx="8.25" cy="20" r="1" />
-                <circle cx="17.25" cy="20" r="1" />
-              </svg>
-            </div>
-
-            <h2 className="text-2xl font-bold text-gray-900 ">
-              Your cart is empty!
-            </h2>
-
-            <p className="mt-3 max-w-sm text-sm leading-6 text-gray-500 ">
-              Looks like you haven't added anything to your cart yet.
-              Explore our collection and find something you'll love.
-            </p>
-
-            <Link
-              to="/"
-              className="mt-7 rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
-            >
-              Continue Shopping
-            </Link>
-
-          </div>
-
+          <EmptyState
+            heading={"Your cart is empty!"}
+            subHeading={
+              "Looks like you haven't added anything to your cart yet. Explore our collection and find something you'll love."
+            }
+          />
         ) : (
-
           /* Cart Layout */
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
-
             {/* Cart Products */}
             <div className="space-y-5 lg:col-span-2">
-
               {cartArray.map(function (cartObj) {
-                return (
-                  <CartItem
-                    key={cartObj.data.id}
-                    cartData={cartObj}
-                  />
-                );
+                return <CartItem key={cartObj.data.id} cartData={cartObj} />;
               })}
-
             </div>
 
             {/* Payment Summary */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm  lg:sticky lg:top-28">
-
               <h2 className="mb-6 text-xl font-bold text-gray-900 ">
                 Order Summary
               </h2>
 
               <div className="space-y-5">
-
                 {/* Subtotal */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500 ">
-                    Subtotal
-                  </span>
+                  <span className="text-sm text-gray-500 ">Subtotal</span>
 
                   <span className="font-semibold text-gray-900 ">
                     ${subtotal.toFixed(2)}
@@ -117,13 +69,9 @@ const Cart = () => {
 
                 {/* Shipping */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500 ">
-                    Shipping
-                  </span>
+                  <span className="text-sm text-gray-500 ">Shipping</span>
 
-                  <span className="font-semibold text-green-600">
-                    Free
-                  </span>
+                  <span className="font-semibold text-green-600">Free</span>
                 </div>
 
                 {/* Divider */}
@@ -139,13 +87,10 @@ const Cart = () => {
                     ${total.toFixed(2)}
                   </span>
                 </div>
-
               </div>
 
               {/* Checkout */}
-              <button
-                className="mt-8 w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
-              >
+              <button className="mt-8 w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md">
                 Proceed to Checkout
               </button>
 
@@ -172,15 +117,11 @@ const Cart = () => {
                     d="M16.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75m-.75 0h10.5A1.5 1.5 0 0 1 18.75 12v7.5A1.5 1.5 0 0 1 17.25 21H6.75a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5Z"
                   />
                 </svg>
-
                 Secure checkout experience
               </div>
-
             </div>
-
           </div>
         )}
-
       </main>
     </div>
   );
