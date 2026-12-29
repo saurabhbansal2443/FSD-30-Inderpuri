@@ -18,18 +18,18 @@ const Cart = () => {
   const total = subtotal + shipping;
 
   return (
-    <div className="min-h-screen bg-gray-50 transition-colors duration-200 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 transition-colors duration-200 ">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
 
         {/* Page Heading */}
         <div className="mb-10">
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 ">
             Shopping Cart
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-gray-500 ">
             {cartArray.length} {cartArray.length === 1 ? "item" : "items"} in your cart
           </p>
         </div>
@@ -37,16 +37,16 @@ const Cart = () => {
         {cartArray.length === 0 ? (
 
           /* Empty Cart */
-          <div className="flex min-h-[450px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-5 py-12 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div className="flex min-h-[450px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-5 py-12 text-center shadow-sm ">
 
-            <div className="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950">
+            <div className="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-blue-50 ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="h-14 w-14 text-blue-600 dark:text-blue-400"
+                className="h-14 w-14 text-blue-600 "
               >
                 <path
                   strokeLinecap="round"
@@ -58,11 +58,11 @@ const Cart = () => {
               </svg>
             </div>
 
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-2xl font-bold text-gray-900 ">
               Your cart is empty!
             </h2>
 
-            <p className="mt-3 max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400">
+            <p className="mt-3 max-w-sm text-sm leading-6 text-gray-500 ">
               Looks like you haven't added anything to your cart yet.
               Explore our collection and find something you'll love.
             </p>
@@ -96,9 +96,9 @@ const Cart = () => {
             </div>
 
             {/* Payment Summary */}
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm  lg:sticky lg:top-28">
 
-              <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="mb-6 text-xl font-bold text-gray-900 ">
                 Order Summary
               </h2>
 
@@ -106,18 +106,18 @@ const Cart = () => {
 
                 {/* Subtotal */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                  <span className="text-sm text-gray-500 ">
                     Subtotal
                   </span>
 
-                  <span className="font-semibold text-gray-900 dark:text-white">
+                  <span className="font-semibold text-gray-900 ">
                     ${subtotal.toFixed(2)}
                   </span>
                 </div>
 
                 {/* Shipping */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                  <span className="text-sm text-gray-500 ">
                     Shipping
                   </span>
 
@@ -127,15 +127,15 @@ const Cart = () => {
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-dashed border-gray-200 dark:border-gray-700" />
+                <div className="border-t border-dashed border-gray-200 " />
 
                 {/* Total */}
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-gray-900 dark:text-white">
+                  <span className="font-bold text-gray-900 ">
                     Total Payment
                   </span>
 
-                  <span className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">
+                  <span className="text-2xl font-extrabold text-blue-600 ">
                     ${total.toFixed(2)}
                   </span>
                 </div>
@@ -151,13 +151,13 @@ const Cart = () => {
 
               <Link
                 to="/"
-                className="mt-5 block text-center text-sm font-semibold text-gray-500 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                className="mt-5 block text-center text-sm font-semibold text-gray-500 transition-colors hover:text-blue-600  "
               >
                 Continue Shopping
               </Link>
 
               {/* Secure Payment */}
-              <div className="mt-6 flex items-center justify-center gap-2 border-t border-gray-100 pt-5 text-xs text-gray-400 dark:border-gray-800">
+              <div className="mt-6 flex items-center justify-center gap-2 border-t border-gray-100 pt-5 text-xs text-gray-400 ">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
