@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 let initialState = {
   cart: {},
+  wishlist: {},
 };
 
 // {id : {data : {} , qunatity : 2 }, id : {data : {} , qunatity : 2 }}
