@@ -7,11 +7,9 @@ import Delete from "../Icons/Delete";
 
 const CartItem = ({ cartData }) => {
   let [showModal, setShowModal] = useState(false);
-
   let { data, quantity } = cartData;
   let { handleCart, incQuantity, decQuantity } = useCart(data);
   let { handleWishlist } = useWishlist(data);
-
   let { title, price, thumbnail, category, brand } = data;
 
   return (
