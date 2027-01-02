@@ -1,15 +1,26 @@
 import React, { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { addProductById } from "../Store/ProductSlice";
 
 const useGetProduct = (id) => {
-  const [productData, setProductData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const allProductData = useSelector((store) => store.product.products);
+  const [productData, setProductData] = useState(() => {
+    return allProductData[id] ? allProductData[id] : null;
+  });
+  const [loading, setLoading] = useState(() => {
+    return allProductData[id] ? false : true;
+  });
+  const dispatch = useDispatch();
+
   async function getData() {
+    if (productData != null) return;
     try {
-      console.log("api called ", id);
+      console.log("api called for ", id);
       setLoading(true);
       let apiData = await fetch(getApi(id));
       let data = await apiData.json();
       setProductData(data);
+      dispatch(addProductById(data));
     } catch (err) {
       console.log(err);
     } finally {
