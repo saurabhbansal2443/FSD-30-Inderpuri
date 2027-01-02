@@ -13,7 +13,7 @@ const useGetProduct = (id) => {
   const dispatch = useDispatch();
 
   async function getData() {
-    if (productData != null) return;
+    if (id && productData?.id == id) return;
     try {
       console.log("api called for ", id);
       setLoading(true);

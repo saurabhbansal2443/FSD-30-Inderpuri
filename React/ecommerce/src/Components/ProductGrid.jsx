@@ -1,27 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../SkeletonUI/ProductGridSkeleton";
+import useGetPLP from "../Hooks/useGetPLP";
 
 const ProductGrid = ({ slug }) => {
-  const [productData, setProductData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  async function getData() {
-    try {
-      setLoading(true);
-      let apiData = await fetch(getApi(slug));
-      let data = await apiData.json();
-      setProductData(data.products);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(function () {
-    getData();
-  }, []);
+  const { productData, loading } = useGetPLP(slug);
 
   if (loading) {
     return <ProductGridSkeleton />;
@@ -64,13 +47,5 @@ const ProductGrid = ({ slug }) => {
     </section>
   );
 };
-
-function getApi(slug) {
-  if (slug) {
-    return `https://dummyjson.com/products/category/${slug}`;
-  } else {
-    return `https://dummyjson.com/products`;
-  }
-}
 
 export default ProductGrid;
