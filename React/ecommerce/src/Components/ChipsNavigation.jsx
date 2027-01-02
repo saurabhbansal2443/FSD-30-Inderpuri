@@ -1,27 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import ChipsNavigationSkeleton from "../SkeletonUI/ChipsNavigationSkeleton";
 import { Link } from "react-router-dom";
+import useGetChipsData from "../Hooks/useGetChipsData";
 
 const ChipsNavigation = () => {
-  const [categoryData, setCategoryData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  async function getData() {
-    try {
-      setLoading(true);
-      let apidata = await fetch(getApi());
-      let data = await apidata.json();
-      setCategoryData(data);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(function () {
-    getData();
-  }, []);
+  const { categoryData, loading } = useGetChipsData();
 
   if (loading) {
     return <ChipsNavigationSkeleton />;
@@ -45,9 +28,5 @@ const ChipsNavigation = () => {
     </div>
   );
 };
-
-function getApi() {
-  return "https://dummyjson.com/products/categories";
-}
 
 export default ChipsNavigation;
